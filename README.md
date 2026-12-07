@@ -133,3 +133,18 @@ Persistent Docker volumes are not backups. The three database containers on one 
 - You must understand and be able to modify every part of the submitted code.
 
 The source is syntax-checked reference code. Each student must run their own integration, recovery, failure, and deployment tests and submit actual results.
+
+
+## Troubleshooting: YugabyteDB volume permissions
+
+During the initial deployment on Windows 11 with Docker Desktop, YugabyteDB failed to start because the data directory was owned by root.
+
+The container runs as UID 10001 and GID 100. The issue was resolved by assigning the correct ownership to the data directory:
+
+```bash
+docker compose stop yb1
+docker compose run --rm --no-deps --user 0:0 --entrypoint sh yb1 -c "chown -R 10001:100 /home/yugabyte/yb_data"
+docker compose up -d yb1
+```
+
+Write access was successfully verified, and the database returned `accepting connections`.
