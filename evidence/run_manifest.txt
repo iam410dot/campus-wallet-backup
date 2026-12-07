@@ -3,9 +3,9 @@ Student ID: S23068993
 Project: Campus Wallet — File Backup and Recovery
 Assessment: Endterm pre-defense
 RUN_ID: CWFB-IAM410DOT-RUN01
-Git repository: Pending publication
+Git repository: https://github.com/iam410dot/campus-wallet-backup
 Evidence commit: 8979d1a
-Endterm tags: Pending
+Endterm tags: endterm, endterm-pre-defense
 
 ENVIRONMENT
 OS: Windows 11
