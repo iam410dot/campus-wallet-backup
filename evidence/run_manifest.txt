@@ -1,0 +1,59 @@
+Student name: Bazarbekov Tamerlan
+Student ID: S23068993
+Project: Campus Wallet — File Backup and Recovery
+Assessment: Endterm pre-defense
+RUN_ID: CWFB-IAM410DOT-RUN01
+Git repository: Pending publication
+Evidence commit: 8979d1a
+Endterm tags: Pending
+
+ENVIRONMENT
+OS: Windows 11
+Docker: 29.9.3
+Docker Compose: 5.7.1
+Container Python: 3.12
+YugabyteDB: 2026.1.3.2-b1
+Database nodes: 1
+Backup workers: 1
+MinIO endpoint: http://localhost:9000
+S3 bucket: campus-wallet-iam410dot
+
+TEST RESULTS
+Test date: 2026-12-07 (UTC+05:00)
+API health: OK
+File: sample.txt
+File ID: 42e5ad23-9b64-463c-aab7-9dc7f60037da
+File size: 51 bytes
+SHA-256: 344beb6f085f778ec4e5cb355222d2c5b666d027892bb20c741851a93cdc2e50
+
+Backup status: VERIFIED
+Worker ID: worker-1
+Backup attempts: 1
+Original loss verification: 404 Not Found
+Restore status: RESTORED
+SHA-256 comparison: PASSED
+Byte-by-byte comparison: PASSED
+Integration test: 1 passed, 2 warnings in 2.65s
+
+SECURITY
+Anonymous MinIO access: 403 Forbidden
+Missing admin token: 401 Unauthorized
+Missing upload file: 422 Unprocessable Entity
+.env excluded from Git: VERIFIED
+
+KNOWN LIMITATIONS
+Single-host deployment.
+Single database node and backup worker.
+Original and backup objects share the same MinIO instance.
+No protection against complete host or storage failure.
+Database authentication and transport encryption are not enabled in the reference local configuration.
+
+FINAL PROJECT EXPERIMENTS
+Worker failure recovery: Not performed — final project scope.
+DB-node failure: Not performed — final project scope.
+Load testing: Not performed — final project scope.
+
+CONTRIBUTIONS AND AI DISCLOSURE
+Reference implementation supplied by the instructor.
+Local deployment, configuration, troubleshooting, integration testing and recovery experiments performed by the student.
+ChatGPT assisted with source-code extraction, PowerShell command adaptation, troubleshooting and documentation.
